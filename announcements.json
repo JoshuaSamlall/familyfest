@@ -1,0 +1,26 @@
+{
+ "updated": "2026-12-07",
+ "regular": [
+  {
+   "day": "Wednesday",
+   "time": "6:30 PM",
+   "title": "Night service"
+  },
+  {
+   "day": "Sunday",
+   "time": "6:30 PM",
+   "title": "Evening service"
+  }
+ ],
+ "events": [
+  {
+   "id": "2026-12-06-revival",
+   "date": "2026-12-06",
+   "time": "5:30 PM",
+   "title": "Revival service",
+   "text": "Followed by a clothes drive. Bring clothes to donate.",
+   "until": "2026-12-06"
+  }
+ ],
+ "praying": []
+}
