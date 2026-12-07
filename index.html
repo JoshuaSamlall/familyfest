@@ -106,6 +106,18 @@ footer{color:var(--soft);font-size:13px;margin-top:40px;border-top:1px solid var
 .kpromo svg{flex:none;animation:kbob 2.4s ease-in-out infinite}
 @keyframes kbob{50%{transform:translateY(-5px) rotate(-6deg)}}
 @media(prefers-reduced-motion:reduce){.kpromo svg{animation:none}}
+.devo{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:0 0 8px;background:var(--bg)}
+.dtabs{display:flex;gap:6px;overflow-x:auto;padding:10px;background:var(--tint);border-bottom:1px solid var(--line)}
+.dtabs button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+.dtabs button[aria-selected=true]{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
+.dpanel{padding:16px 18px 18px}
+.dsrc{font:700 20px/1.2 'Libre Caslon Text',Georgia,serif}
+.dby{font-size:13px;color:var(--soft);margin:2px 0 8px}
+.dpanel p{margin:0 0 10px}
+.dv{margin:0 0 6px;padding-left:14px;border-left:3px solid var(--sky);font:italic 18px/1.6 'Libre Caslon Text',Georgia,serif}
+.dref{color:var(--acc);font-weight:700;text-decoration:none}
+.dacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.dacts .btn{display:inline-flex;align-items:center;text-decoration:none}
 .sun{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
 .sun div{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
 .sun b{display:block;font:800 clamp(20px,5.5vw,28px)/1.1 Figtree,sans-serif;white-space:nowrap}
@@ -191,9 +203,26 @@ function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 function footer(){return `<footer>King James Version (public domain). Hymn numbers follow the Seventh-day Adventist Hymnal (1985). Words are shown for hymns in the public domain; others show the number and title only.</footer>`}
 
 const CH={name:'Family Fest Fellowship Seventh-day Adventist Church',addr:'206 Public Road, Montrose, East Coast Demerara',phone:'220-5863',fb:'https://www.facebook.com/FFFSDA/',map:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('206 Public Road, Montrose, East Coast Demerara, Guyana')};
-const ANN0={regular:[{day:'Wednesday',time:'6:30 PM',title:'Night service'},{day:'Sunday',time:'6:30 PM',title:'Evening service'}],events:[]};
+const ANN0={regular:[{day:'Sabbath',time:'9:15 AM',title:'Main worship service'},{day:'Wednesday',time:'6:30 PM',title:'Night service'},{day:'Sunday',time:'6:30 PM',title:'Evening service'}],events:[]};
 const VERSES=[[0,1,1],[0,28,15],[1,14,14],[1,20,8],[3,6,24],[4,31,6],[4,33,27],[5,1,9],[5,24,15],[8,16,7],[9,22,31],[12,16,11],[13,7,14],[15,8,10],[17,19,25],[18,1,1],[18,4,8],[18,16,11],[18,18,2],[18,19,14],[18,23,1],[18,27,1],[18,27,14],[18,28,7],[18,30,5],[18,32,8],[18,34,8],[18,37,4],[18,37,5],[18,46,1],[18,46,10],[18,51,10],[18,55,22],[18,56,3],[18,62,1],[18,63,1],[18,73,26],[18,84,11],[18,86,5],[18,90,12],[18,91,1],[18,91,11],[18,100,4],[18,103,2],[18,103,12],[18,107,1],[18,118,24],[18,119,11],[18,119,105],[18,121,1],[18,121,8],[18,126,5],[18,139,14],[18,145,18],[18,147,3],[18,150,6],[19,3,5],[19,3,6],[19,3,9],[19,4,23],[19,16,3],[19,18,10],[19,22,6],[20,3,1],[20,12,13],[22,9,6],[22,26,3],[22,40,8],[22,40,29],[22,40,31],[22,41,10],[22,43,2],[22,53,5],[22,55,6],[22,58,13],[22,65,24],[23,17,7],[23,29,11],[23,33,3],[24,3,22],[24,3,23],[25,36,26],[26,2,44],[32,6,8],[33,1,7],[34,3,19],[35,3,17],[38,3,10],[39,5,8],[39,5,14],[39,5,16],[39,6,33],[39,6,34],[39,7,7],[39,11,28],[39,18,20],[39,24,44],[39,28,20],[40,2,27],[40,9,23],[40,10,27],[40,11,24],[41,1,37],[41,6,31],[41,12,32],[41,19,10],[42,1,12],[42,3,16],[42,8,12],[42,8,32],[42,10,10],[42,10,11],[42,11,25],[42,13,34],[42,14,1],[42,14,2],[42,14,3],[42,14,6],[42,14,15],[42,14,27],[42,15,5],[42,15,13],[42,16,33],[43,1,8],[43,4,12],[43,16,31],[44,5,8],[44,6,23],[44,8,1],[44,8,28],[44,8,31],[44,8,38],[44,10,9],[44,12,1],[44,12,2],[44,12,12],[44,15,13],[45,2,9],[45,10,13],[45,13,4],[45,13,13],[45,15,57],[45,16,14],[46,4,16],[46,5,7],[46,5,17],[46,9,7],[46,12,9],[47,2,20],[47,5,22],[47,6,9],[48,2,8],[48,3,20],[48,4,32],[48,6,10],[49,1,6],[49,4,4],[49,4,6],[49,4,7],[49,4,8],[49,4,13],[49,4,19],[50,3,2],[50,3,23],[51,4,16],[51,5,16],[51,5,17],[51,5,18],[54,1,7],[54,3,16],[57,4,16],[57,10,23],[57,11,1],[57,11,6],[57,12,1],[57,12,2],[57,13,5],[57,13,8],[58,1,5],[58,1,17],[58,4,8],[59,5,7],[60,3,9],[61,1,9],[61,3,1],[61,4,8],[61,4,18],[61,4,19],[65,3,20],[65,14,6],[65,14,12],[65,21,4],[65,22,12],[65,22,20]];
 function verseOfDay(){const n=new Date();const days=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);return VERSES[(days*37)%VERSES.length]}
+const DEVO=[
+ {k:'men',label:'Men',src:'Ellen G. White Estate',by:'Official Seventh-day Adventist (General Conference)',what:'Today\'s daily devotional reading from the writings of Ellen G. White.',url:'https://whiteestate.org/books/devotional/',off:17},
+ {k:'women',label:'Women',src:'Women\'s Ministries devotional',by:'General Conference Women\'s Ministries',what:'The Adventist women\'s devotional. Open the page and choose the daily reading.',url:'https://www.women.adventist.org/womens-ministries-devotional-book',off:41},
+ {k:'young',label:'Young adults',src:'InVerse Bible study',by:'General Conference Sabbath School (official app by Adventech)',what:'The official young adult Bible study. Open it and choose InVerse for this week\'s daily study.',url:'https://sabbath-school.adventech.io/en/',off:83},
+ {k:'teens',label:'Teens',src:'Real-Time Faith',by:'General Conference Sabbath School, ages 13 to 14',what:'This week\'s teen Sabbath School lesson, with a short reading for each day.',url:'https://www.realtimefaith.net/article/3/lessons',off:127},
+ {k:'kids',label:'Kids',src:'Alive in Jesus',by:'General Conference Children\'s Ministries',what:'The church\'s official Bible lessons for children.',url:'https://aliveinjesus.info/',off:161}];
+function devoVerse(d){const n=new Date();const days=Math.floor(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5);return VERSES[(days*37+d.off)%VERSES.length]}
+function devoHTML(full){const cur=store.get('devo','men');const d=DEVO.find(x=>x.k===cur)||DEVO[0];const v=devoVerse(d);
+  return `<div class="dtabs" role="tablist">${DEVO.map(x=>`<button role="tab" aria-selected="${x.k===d.k}" data-dv="${x.k}">${x.label}</button>`).join('')}</div>
+  <div class="dpanel"><div class="dsrc">${esc(d.src)}</div><div class="dby">${esc(d.by)}</div><p>${esc(d.what)}</p>
+  <blockquote class="dv" data-v="${v.join('-')}">…</blockquote><a class="dref" href="#b-${v[0]+1}-${v[1]}-${v[2]}">${esc(BOOKS[v[0]][0])} ${v[1]}:${v[2]}</a>
+  ${full?'<div id="dctx" class="scripture" style="font-size:17px;margin-top:14px"></div>':''}
+  <div class="dacts"><a class="btn" href="${d.url}" target="_blank" rel="noopener">Open today's reading</a>${full?'<a class="btn ghost" href="#home">Close</a>':'<a class="btn ghost" href="#devotional">Open bigger</a>'}</div></div>`}
+function bindDevo(root,full){root.querySelectorAll('[data-dv]').forEach(b=>b.onclick=()=>{store.set('devo',b.dataset.dv);root.innerHTML=devoHTML(full);bindDevo(root,full)});
+  const q=root.querySelector('.dv');const v=q.dataset.v.split('-').map(Number);
+  loadBook(v[0]).then(d=>{q.textContent=d.c[v[1]-1][v[2]-1];const cx=root.querySelector('#dctx');if(cx){const ch=d.c[v[1]-1],a=Math.max(0,v[2]-4),b=Math.min(ch.length,v[2]+3);cx.innerHTML=`<p class="sub" style="font-family:Figtree,sans-serif">Read around today's verse:</p>`+ch.slice(a,b).map((t,i)=>`<p${a+i+1===v[2]?' class="hl"':''}><sup>${a+i+1}</sup>${esc(t)}</p>`).join('')}}).catch(()=>{q.textContent='Tap the reference to read today\'s verse.'})}
+function devoView(){setTab('home');app.innerHTML=`<div class="crumb"><a href="#home">Home</a></div><h1>Today's devotional</h1><p class="sub">Official Seventh-day Adventist readings for every age</p><div class="devo full" id="devo">${devoHTML(true)}</div>`;bindDevo(document.getElementById('devo'),true);window.scrollTo(0,0)}
 let annP=null;
 const loadAnn=()=>annP||(annP=fetch('announcements.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{store.set('ann',j);return j}).catch(()=>store.get('ann',ANN0)));
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -235,6 +264,8 @@ function homeView(){
   <a class="kpromo" href="#kids"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#fff" opacity=".25"/><path d="M28 9l5 11.2 12.2 1.1-9.3 8.1 2.8 12-10.7-6.4-10.7 6.4 2.8-12-9.3-8.1 12.2-1.1z" fill="#ffe14d" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><div><b>Kids Corner</b><span>Bible trivia, colouring and drawing games</span></div></a>
   <h2>Verse of the day</h2>
   <div class="votd" id="votd"><small>King James Version</small><blockquote>…</blockquote><a href="#b-${vd[0]+1}-${vd[1]}-${vd[2]}">${esc(BOOKS[vd[0]][0])} ${vd[1]}:${vd[2]}</a></div>
+  <h2>Today's devotional</h2>
+  <div class="devo" id="devo">${devoHTML(false)}</div>
   <h2>Announcements and service times</h2>
   <div id="ann">${annHTML(store.get('ann',ANN0),today)}</div>
   <div id="pray" hidden><h2>We're praying for</h2><div class="card"><p>Please remember these in your prayers this week.</p><ul class="names"></ul></div></div>
@@ -250,6 +281,7 @@ function homeView(){
   <div class="card"><p style="margin-bottom:12px">Save the whole Bible and hymnal on this phone (about 4.5 MB), so chapters and hymns open even with no signal once the app is open.</p>
   <div class="off"><button class="btn" id="saveOff">${off?'Saved on this phone · update':'Save for offline'}</button><span class="sub" id="offS" style="margin:0"></span></div><div class="prog" id="offP" hidden><div></div></div></div>
   ${footer()}`;
+  bindDevo(document.getElementById('devo'),false);
   const pray=A=>{const el=document.getElementById('pray');if(!el)return;const ns=(A.praying||[]).filter(Boolean);el.hidden=!ns.length;el.querySelector('ul').innerHTML=ns.map(n=>`<li>${esc(n)}</li>`).join('')};
   pray(store.get('ann',ANN0));
   loadAnn().then(A=>{const el=document.getElementById('ann');if(el)el.innerHTML=annHTML(A,today);pray(A)});
@@ -379,6 +411,7 @@ function route(){
   if(h==='hymns')return hymnsHome();
   if(h==='bible')return bibleHome();
   if(h==='kids')return kidsRoute('hub');
+  if(h==='devotional')return devoView();
   if(h==='kids-trivia')return kidsRoute('trivia');
   if(h==='kids-colour')return kidsRoute('colour');
   if(h==='kids-draw')return kidsRoute('drawPad');
