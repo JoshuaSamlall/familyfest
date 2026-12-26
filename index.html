@@ -370,7 +370,7 @@ async function hymnView(n){
   const i=H.hymns.findIndex(h=>h.n===n);if(i<0){go('hymns');return}
   const h=H.hymns[i],prev=H.hymns[i-1],next=H.hymns[i+1];
   let body;
-  if(h.c)body=`<div class="note">The words of this hymn are still under copyright, so they are not included here. Please sing from the printed hymnal, number <b>${h.n}</b>.</div>`;
+  if(h.c)body=`<div class="note">The words of this hymn are still under copyright, so they are not included here. Please sing from the printed hymnal, number <b>${h.n}</b>, or look the words up online.</div><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:12px" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(`"${h.t}" SDA Hymnal ${h.n} lyrics`)}">Find the words</a>`;
   else{const r=h.r?`<div class="refrain">${esc(h.r)}</div>`:'';
     body=`<div class="hymn" id="txt" style="font-size:${size}px">${h.v.map((v,k)=>`<div class="stanza"><i>${h.v.length>1?k+1:''}</i><div>${esc(v)}</div></div>`+r).join('')}</div>`}
   app.innerHTML=`<div class="crumb"><a href="#hymns">Hymnal</a> › <span>${esc(H.sections[h.s]||'')}</span>
