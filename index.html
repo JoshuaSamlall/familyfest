@@ -81,6 +81,7 @@ footer{color:var(--soft);font-size:13px;margin-top:40px;border-top:1px solid var
 @media(prefers-reduced-motion:reduce){.mode img,.mode{transition:none}}
 .mode:focus-visible{outline:3px solid var(--hdrInk);outline-offset:2px}
 .card{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px;background:var(--bg)}
+.hkey{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;background:var(--tint);color:var(--acc);font-size:15px}
 .card.hot{border:2px solid var(--sky);background:var(--tint)}
 .when{font-weight:800;color:var(--acc);font-size:15px}
 .card h3{margin:2px 0 4px;font:700 20px/1.2 'Libre Caslon Text',Georgia,serif}
@@ -375,7 +376,7 @@ async function hymnView(n){
     body=`<div class="hymn" id="txt" style="font-size:${size}px">${h.v.map((v,k)=>`<div class="stanza"><i>${h.v.length>1?k+1:''}</i><div>${esc(v)}</div></div>`+r).join('')}</div>`}
   app.innerHTML=`<div class="crumb"><a href="#hymns">Hymnal</a> › <span>${esc(H.sections[h.s]||'')}</span>
    ${h.c?'':`<span class="size"><button class="btn ghost" id="sm" aria-label="Smaller text">A−</button><button class="btn ghost" id="lg" aria-label="Larger text">A+</button></span>`}</div>
-  <div class="hnum">${h.n}</div><h1>${esc(h.t)}</h1><div style="height:10px"></div>${body}
+  <div class="hnum">${h.n}</div><h1>${esc(h.t)}</h1>${h.k?`<div class="hkey">Key: <b>${esc(h.k)}</b>${h.ts?` · Time: <b>${esc(h.ts)}</b>`:''}</div>`:''}<div style="height:10px"></div>${body}
   <div class="pager">${prev?`<a class="btn ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="#h-${prev.n}">‹ ${prev.n}</a>`:'<span></span>'}
   <a class="btn ghost" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="#hymns">All hymns</a>
   ${next?`<a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="#h-${next.n}">${next.n} ›</a>`:'<span></span>'}</div>`;
