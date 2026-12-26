@@ -195,7 +195,7 @@ const idbPut=(k,v)=>idb().then(d=>new Promise((res,rej)=>{const t=d.transaction(
 const getJSON=url=>idbGet(url).catch(()=>null).then(v=>v||fetch(url).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{if(store.get('offline',false))idbPut(url,j).catch(()=>{});return j}));
 const loadBook=i=>cache[i]||(cache[i]=getJSON('bible/'+String(i+1).padStart(2,'0')+'.json').catch(e=>{delete cache[i];throw e}));
 let hymnsP=null;
-const loadHymns=()=>hymnsP||(hymnsP=getJSON('hymns.json').catch(e=>{hymnsP=null;throw e}));
+const loadHymns=()=>hymnsP||(hymnsP=fetch('hymns.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{if(store.get('offline',false))idbPut('hymns.json',j).catch(()=>{});return j}).catch(()=>idbGet('hymns.json').then(v=>{if(!v)throw new Error('offline');return v})).catch(e=>{hymnsP=null;throw e}));
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 const ALIAS={ps:18,psalm:18,pss:18,song:21,sos:21,songs:21,canticles:21,jn:42,jhn:42,mk:40,mrk:40,mt:39,lk:41,rev:65,revelations:65,phil:49,php:49,phm:56,philemon:56,jas:58,judg:6,jdg:6,eccl:20,ecc:20,qoh:20,ezek:25,eze:25,ex:1,gen:0,gn:0,deut:4,dt:4,lev:2,num:3,josh:5,prov:19,pr:19,isa:22,jer:23,lam:24,dan:26,hos:27,obad:30,mic:32,nah:33,hab:34,zeph:35,hag:36,zech:37,mal:38,rom:44,gal:47,eph:48,col:50,tit:55,heb:57,'1jn':61,'2jn':62,'3jn':63,jude:64};
 function findBook(q){q=norm(q);if(!q)return -1;if(q in ALIAS)return ALIAS[q];
